@@ -37,33 +37,45 @@
           ? Array.prototype.slice.call(document.querySelectorAll(CFG.navSelector))
           : [document.querySelector(".w-nav, header")].filter(Boolean);
         var items = navs.map(function (el) {
-          var cs = getComputedStyle(el);
-          return { el: el, mode: cs.position, oldTop: el.style.top, baseTop: parseFloat(cs.top) || 0 };
+          return { el: el, oldTop: el.style.top, baseTop: parseFloat(getComputedStyle(el).top) || 0 };
         });
-        var shown = function (el) { return el.getClientRects().length > 0; };
-        var absShift = 0;
 
-        // Keep fixed or absolute nav parts sitting underneath the banner.
-        // Absolute parts move together by one amount so their spacing is kept.
-        var place = function () {
+        // Fixed nav parts sit under whatever part of the banner is still on screen
+        var placeFixed = function () {
           var visible = Math.max(0, bar.getBoundingClientRect().bottom);
-          var minTop = Infinity;
           items.forEach(function (it) {
-            if (it.mode === "fixed") {
+            if (getComputedStyle(it.el).position === "fixed") {
               it.el.style.top = it.baseTop + visible + "px";
-            } else if (it.mode === "absolute" && shown(it.el)) {
-              minTop = Math.min(minTop, it.el.getBoundingClientRect().top);
             }
           });
-          if (minTop === Infinity) return;
-          absShift = Math.max(0, absShift + bar.getBoundingClientRect().bottom - minTop);
+        };
+
+        // Absolute nav parts move down by the banner height, less however far
+        // the banner already pushed them (e.g. when their container moved).
+        // Position is re-read each time because sites switch it per breakpoint.
+        var place = function () {
+          var abs = [];
           items.forEach(function (it) {
-            if (it.mode === "absolute") it.el.style.top = it.baseTop + absShift + "px";
+            var pos = getComputedStyle(it.el).position;
+            if (pos === "absolute") abs.push(it);
+            else if (pos !== "fixed") it.el.style.top = it.oldTop;
+          });
+          placeFixed();
+          if (!abs.length) return;
+          var barH = bar.getBoundingClientRect().height;
+          abs.forEach(function (it) { it.el.style.top = it.baseTop + "px"; });
+          var withBar = abs.map(function (it) { return it.el.getBoundingClientRect().top; });
+          bar.style.display = "none";
+          var without = abs.map(function (it) { return it.el.getBoundingClientRect().top; });
+          bar.style.display = "";
+          abs.forEach(function (it, i) {
+            var moved = withBar[i] - without[i];
+            it.el.style.top = it.baseTop + Math.max(0, barH - moved) + "px";
           });
         };
 
         place();
-        window.addEventListener("scroll", place, { passive: true });
+        window.addEventListener("scroll", placeFixed, { passive: true });
         window.addEventListener("resize", place);
         window.addEventListener("load", place);
         if (window.ResizeObserver) new ResizeObserver(place).observe(bar);
@@ -72,7 +84,7 @@
         var left = end - now();
         if (!preview && left < 2147483647) {
           setTimeout(function () {
-            window.removeEventListener("scroll", place);
+            window.removeEventListener("scroll", placeFixed);
             window.removeEventListener("resize", place);
             window.removeEventListener("load", place);
             bar.remove();
