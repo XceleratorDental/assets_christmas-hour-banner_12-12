@@ -77,7 +77,8 @@
         window.addEventListener("scroll", placeFixed, { passive: true });
         window.addEventListener("resize", place);
         window.addEventListener("load", place);
-        if (window.ResizeObserver) new ResizeObserver(place).observe(bar);
+        var ro = window.ResizeObserver ? new ResizeObserver(place) : null;
+        if (ro) ro.observe(bar);
 
         // Remove itself if the page is still open at the take-down time
         var left = end - now();
@@ -86,6 +87,7 @@
             window.removeEventListener("scroll", placeFixed);
             window.removeEventListener("resize", place);
             window.removeEventListener("load", place);
+            if (ro) ro.disconnect();
             bar.remove();
             items.forEach(function (it) { it.el.style.top = it.oldTop; });
           }, left);
