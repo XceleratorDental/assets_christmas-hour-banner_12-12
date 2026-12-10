@@ -1,0 +1,9 @@
+{
+  "practice": "TEST - XD website (delete after testing)",
+  "message": "TEST BANNER: this is a test of the Christmas opening hours banner. It should switch on at 11:15am and disappear at 11:30am today.",
+  "showFrom": "2026-12-10T11:15:00Z",
+  "hideFrom": "2026-12-10T11:30:00Z",
+  "bg": "#111111",
+  "color": "#ffffff",
+  "navSelector": ".navigation-v2"
+}
