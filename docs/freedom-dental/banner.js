@@ -30,40 +30,67 @@
           "background:" + CFG.bg + ";color:" + CFG.color + ";";
         document.body.insertBefore(bar, document.body.firstChild);
 
-        var nav = document.querySelector(CFG.navSelector || ".w-nav, header");
-        var mode = nav ? getComputedStyle(nav).position : "";
-        var oldTop = nav ? nav.style.top : "";
-        var baseTop = nav ? parseFloat(getComputedStyle(nav).top) || 0 : 0;
-        var absShift = 0;
+        // navSelector may match several parts of a header (e.g. a top bar and a
+        // main header positioned separately). With no selector, use the first
+        // .w-nav or header only.
+        var navs = CFG.navSelector
+          ? Array.prototype.slice.call(document.querySelectorAll(CFG.navSelector))
+          : [document.querySelector(".w-nav, header")].filter(Boolean);
+        var items = navs.map(function (el) {
+          return { el: el, oldTop: el.style.top, baseTop: parseFloat(getComputedStyle(el).top) || 0 };
+        });
 
-        // Keep a fixed or absolute nav sitting underneath the banner
+        // Fixed nav parts sit under whatever part of the banner is still on screen
+        var placeFixed = function () {
+          var visible = Math.max(0, bar.getBoundingClientRect().bottom);
+          items.forEach(function (it) {
+            if (getComputedStyle(it.el).position === "fixed") {
+              it.el.style.top = it.baseTop + visible + "px";
+            }
+          });
+        };
+
+        // Absolute nav parts move down by the banner height, less however far
+        // the banner already pushed them (e.g. when their container moved).
+        // Position is re-read each time because sites switch it per breakpoint.
         var place = function () {
-          if (!nav) return;
-          if (mode === "fixed") {
-            var visible = Math.max(0, bar.getBoundingClientRect().bottom);
-            nav.style.top = baseTop + visible + "px";
-          } else if (mode === "absolute") {
-            var gap = bar.getBoundingClientRect().bottom - nav.getBoundingClientRect().top;
-            absShift = Math.max(0, absShift + gap);
-            nav.style.top = baseTop + absShift + "px";
-          }
+          var abs = [];
+          items.forEach(function (it) {
+            var pos = getComputedStyle(it.el).position;
+            if (pos === "absolute") abs.push(it);
+            else if (pos !== "fixed") it.el.style.top = it.oldTop;
+          });
+          placeFixed();
+          if (!abs.length) return;
+          var barH = bar.getBoundingClientRect().height;
+          abs.forEach(function (it) { it.el.style.top = it.baseTop + "px"; });
+          var withBar = abs.map(function (it) { return it.el.getBoundingClientRect().top; });
+          bar.style.display = "none";
+          var without = abs.map(function (it) { return it.el.getBoundingClientRect().top; });
+          bar.style.display = "";
+          abs.forEach(function (it, i) {
+            var moved = withBar[i] - without[i];
+            it.el.style.top = it.baseTop + Math.max(0, barH - moved) + "px";
+          });
         };
 
         place();
-        window.addEventListener("scroll", place, { passive: true });
+        window.addEventListener("scroll", placeFixed, { passive: true });
         window.addEventListener("resize", place);
         window.addEventListener("load", place);
-        if (window.ResizeObserver) new ResizeObserver(place).observe(bar);
+        var ro = window.ResizeObserver ? new ResizeObserver(place) : null;
+        if (ro) ro.observe(bar);
 
         // Remove itself if the page is still open at the take-down time
         var left = end - now();
         if (!preview && left < 2147483647) {
           setTimeout(function () {
-            window.removeEventListener("scroll", place);
+            window.removeEventListener("scroll", placeFixed);
             window.removeEventListener("resize", place);
             window.removeEventListener("load", place);
+            if (ro) ro.disconnect();
             bar.remove();
-            if (nav) nav.style.top = oldTop;
+            items.forEach(function (it) { it.el.style.top = it.oldTop; });
           }, left);
         }
       } catch (e) {}

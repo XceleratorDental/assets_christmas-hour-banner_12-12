@@ -27,6 +27,7 @@ Do not link to `raw.githubusercontent.com`: it serves files as plain text, so br
    - `showFrom` / `hideFrom`: midnight UK time on the sheet dates, e.g. `2027-01-04T00:00:00Z`.
    - `bg` / `color`: from the live site, text contrast at least 4.5:1. Grey `#e9e9e9` / `#222222` if unsure.
    - `navSelector`: the site's fixed header. `""` auto-detects `.w-nav` or `header`.
+     If the header is several separately positioned parts (e.g. a top bar plus a main header, or separate desktop and mobile headers), list them all, comma-separated: `".top-bar, .desktop-header, .mobile-header"`. Fixed parts follow the banner; absolute parts move down together.
 2. `node build.mjs`, then commit `clients/` and `docs/` on a branch and open a pull request.
 3. After merge, add the install line to the site:
 

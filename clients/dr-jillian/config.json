@@ -1,0 +1,9 @@
+{
+  "practice": "Dr Jillian Dental Care & Aesthetics",
+  "message": "We will be closed from 4pm on 22nd December and re-open on 4th January. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-04T00:00:00Z",
+  "bg": "#b6ac8d",
+  "color": "#1e2730",
+  "navSelector": ".top-bar, .desktop-header, .mobile-header"
+}
