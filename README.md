@@ -15,7 +15,9 @@ Wording and dates come from the team's wording sheet (link in the Asana task). U
 
 ## Hosting
 
-GitHub Pages: Settings > Pages > Deploy from a branch > `main`, folder `/docs`.
+No setup needed. Sites load the files straight from this public repo through jsDelivr (`@main`, folder `docs/`).
+
+jsDelivr caches branch files for up to 12 hours, and a visitor's browser can keep a copy for up to 7 days. So get wording right before installing. After changing a live banner, open the same URL with `cdn.jsdelivr.net` replaced by `purge.jsdelivr.net`. On and off dates are unaffected by caching, because they are inside the file.
 
 Do not link to `raw.githubusercontent.com`: it serves files as plain text, so browsers will not run them.
 
@@ -29,7 +31,7 @@ Do not link to `raw.githubusercontent.com`: it serves files as plain text, so br
 3. After merge, add the install line to the site:
 
 ```html
-<script defer src="https://xceleratordental.github.io/assets_christmas-hour-banner_12-12/<slug>/banner.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/XceleratorDental/assets_christmas-hour-banner_12-12@main/docs/<slug>/banner.js"></script>
 ```
 
 Webflow: paste at the end of Site settings > Custom code > Footer. Do not overwrite existing code. Publishing pushes every unpublished change, so check first and publish to `webflow.io` staging before the live domain.
