@@ -1,0 +1,9 @@
+{
+  "practice": "Origin Orthodontics",
+  "message": "Both practices will be closed from 24th December and re-open on 4th January, except Wimpole Street, open 9am to 12:30pm on 24th December, and Mill Hill, open 9am to 12:30pm on 31st December. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-04T00:00:00Z",
+  "bg": "#035b69",
+  "color": "#f5f5f5",
+  "navSelector": ".nav"
+}
