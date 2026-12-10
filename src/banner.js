@@ -29,23 +29,36 @@
           "background:" + CFG.bg + ";color:" + CFG.color + ";";
         document.body.insertBefore(bar, document.body.firstChild);
 
-        var nav = document.querySelector(CFG.navSelector || ".w-nav, header");
-        var mode = nav ? getComputedStyle(nav).position : "";
-        var oldTop = nav ? nav.style.top : "";
-        var baseTop = nav ? parseFloat(getComputedStyle(nav).top) || 0 : 0;
+        // navSelector may match several parts of a header (e.g. a top bar and a
+        // main header positioned separately). With no selector, use the first
+        // .w-nav or header only.
+        var navs = CFG.navSelector
+          ? Array.prototype.slice.call(document.querySelectorAll(CFG.navSelector))
+          : [document.querySelector(".w-nav, header")].filter(Boolean);
+        var items = navs.map(function (el) {
+          var cs = getComputedStyle(el);
+          return { el: el, mode: cs.position, oldTop: el.style.top, baseTop: parseFloat(cs.top) || 0 };
+        });
+        var shown = function (el) { return el.getClientRects().length > 0; };
         var absShift = 0;
 
-        // Keep a fixed or absolute nav sitting underneath the banner
+        // Keep fixed or absolute nav parts sitting underneath the banner.
+        // Absolute parts move together by one amount so their spacing is kept.
         var place = function () {
-          if (!nav) return;
-          if (mode === "fixed") {
-            var visible = Math.max(0, bar.getBoundingClientRect().bottom);
-            nav.style.top = baseTop + visible + "px";
-          } else if (mode === "absolute") {
-            var gap = bar.getBoundingClientRect().bottom - nav.getBoundingClientRect().top;
-            absShift = Math.max(0, absShift + gap);
-            nav.style.top = baseTop + absShift + "px";
-          }
+          var visible = Math.max(0, bar.getBoundingClientRect().bottom);
+          var minTop = Infinity;
+          items.forEach(function (it) {
+            if (it.mode === "fixed") {
+              it.el.style.top = it.baseTop + visible + "px";
+            } else if (it.mode === "absolute" && shown(it.el)) {
+              minTop = Math.min(minTop, it.el.getBoundingClientRect().top);
+            }
+          });
+          if (minTop === Infinity) return;
+          absShift = Math.max(0, absShift + bar.getBoundingClientRect().bottom - minTop);
+          items.forEach(function (it) {
+            if (it.mode === "absolute") it.el.style.top = it.baseTop + absShift + "px";
+          });
         };
 
         place();
@@ -62,7 +75,7 @@
             window.removeEventListener("resize", place);
             window.removeEventListener("load", place);
             bar.remove();
-            if (nav) nav.style.top = oldTop;
+            items.forEach(function (it) { it.el.style.top = it.oldTop; });
           }, left);
         }
       } catch (e) {}
