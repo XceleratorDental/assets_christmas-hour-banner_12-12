@@ -1,0 +1,9 @@
+{
+  "practice": "NEO",
+  "message": "We will be closed on 25th and 28th December and 1st January. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-04T00:00:00Z",
+  "bg": "#ad9861",
+  "color": "#0b122a",
+  "navSelector": ".announcement_bar, .nav_component"
+}
