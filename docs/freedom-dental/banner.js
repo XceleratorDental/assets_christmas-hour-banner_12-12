@@ -36,9 +36,13 @@
         var navs = CFG.navSelector
           ? Array.prototype.slice.call(document.querySelectorAll(CFG.navSelector))
           : [document.querySelector(".w-nav, header")].filter(Boolean);
+        // Read each part's starting top with the bar hidden: a header with
+        // top:auto reports its static position, which the bar has pushed down.
+        bar.style.display = "none";
         var items = navs.map(function (el) {
           return { el: el, oldTop: el.style.top, baseTop: parseFloat(getComputedStyle(el).top) || 0 };
         });
+        bar.style.display = "";
 
         // Fixed nav parts sit under whatever part of the banner is still on screen
         var placeFixed = function () {
