@@ -1,0 +1,9 @@
+{
+  "practice": "Freedom Dental",
+  "message": "We will be closed from 18th December and re-open on 5th January. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-05T00:00:00Z",
+  "bg": "#604b61",
+  "color": "#ffffff",
+  "navSelector": ".nav_component"
+}

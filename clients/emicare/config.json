@@ -1,0 +1,9 @@
+{
+  "practice": "Emicare Dental & Spa Centre",
+  "message": "We will be closed on 25th and 28th December and 1st January. We are open half days on 22nd, 23rd, 29th, 30th and 31st December. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-04T00:00:00Z",
+  "bg": "#00b8be",
+  "color": "#18292d",
+  "navSelector": ".nav"
+}
