@@ -5,5 +5,5 @@
   "hideFrom": "2027-01-04T00:00:00Z",
   "bg": "#15ace6",
   "color": "#000000",
-  "navSelector": ".header-bar"
+  "navSelector": ":not(.header-bar) > .header-bar"
 }
