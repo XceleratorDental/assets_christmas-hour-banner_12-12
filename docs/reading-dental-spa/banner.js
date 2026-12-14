@@ -49,7 +49,13 @@
           var visible = Math.max(0, bar.getBoundingClientRect().bottom);
           items.forEach(function (it) {
             if (getComputedStyle(it.el).position === "fixed") {
-              it.el.style.top = it.baseTop + visible + "px";
+              var top = it.baseTop + visible;
+              it.el.style.top = top + "px";
+              // A theme rule with top:...!important beats a plain inline top
+              // (e.g. a WordPress mobile menu button); only then override it.
+              if (Math.abs((parseFloat(getComputedStyle(it.el).top) || 0) - top) > 0.5) {
+                it.el.style.setProperty("top", top + "px", "important");
+              }
             }
           });
         };
