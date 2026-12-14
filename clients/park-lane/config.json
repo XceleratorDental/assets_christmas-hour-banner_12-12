@@ -5,5 +5,5 @@
   "hideFrom": "2027-01-04T00:00:00Z",
   "bg": "#8a6b42",
   "color": "#ffffff",
-  "navSelector": ".sticky-navbar"
+  "navSelector": ".sticky-navbar, .burger-menu"
 }
