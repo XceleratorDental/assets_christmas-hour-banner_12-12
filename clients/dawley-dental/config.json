@@ -1,0 +1,9 @@
+{
+  "practice": "Dr Cameron – Dawley Dental Practice",
+  "message": "We will be closed on 25th and 28th December and 1st January. On 24th, 29th, 30th and 31st December we are open until 1pm. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-04T00:00:00Z",
+  "bg": "#e6fa3c",
+  "color": "#17171a",
+  "navSelector": "header.site-header"
+}
