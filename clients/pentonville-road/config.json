@@ -1,0 +1,9 @@
+{
+  "practice": "Pentonville Road Dental (Dental Smiles London)",
+  "message": "We will be closed on 24th, 25th, 28th, 30th and 31st December and 1st January. We are open on 29th December. We wish you all safe and happy holidays and a Happy New Year!",
+  "showFrom": "2026-12-14T00:00:00Z",
+  "hideFrom": "2027-01-04T00:00:00Z",
+  "bg": "#a5ccd6",
+  "color": "#064653",
+  "navSelector": ".navbar-3"
+}
